@@ -19,14 +19,18 @@ subscriptionId=$(az account show --query id --output tsv)
 entitlement="UCL"
 display_name="Unified Cluster Lifecycle"
 
-az role definition create --role-definition '{
+role_definition=$(cat <<EOF
+{
     "Name": "Role_for_NVIDIA_${entitlement}",
     "Description": "This Role is created for NVIDIA ${display_name}",
     "Actions": [
         "Microsoft.Storage/*/read", "Microsoft.Compute/*/read"
     ],
     "AssignableScopes": ["/subscriptions/${subscriptionId}"]
-}'
+}
+EOF
+)
+az role definition create --role-definition "${role_definition}"
 
 
 sp=$(az ad sp create-for-rbac --name NV-Trust-Broker-${entitlement} --role "Role_for_NVIDIA_${entitlement}" --scopes \/subscriptions\/${subscriptionId} --years 1)
