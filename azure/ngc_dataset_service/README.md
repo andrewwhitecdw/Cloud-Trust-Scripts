@@ -1,4 +1,4 @@
-# Setting up NVIDIA Cloud Trust for Omniverse
+# Setting up NVIDIA Cloud Trust for NGC Dataset Service
 Please read the license of this software at : [Nvidia Cloud Trust License](https://github.com/NVIDIA/Cloud-Trust-Scripts/blob/main/license.pdf) 
 
 ## Prerequisite
